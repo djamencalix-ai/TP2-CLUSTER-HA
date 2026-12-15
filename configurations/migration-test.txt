@@ -1,0 +1,25 @@
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 14:20:55 +01:00)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 14:20:55 2026
+  * Last change:  Tue Dec 15 12:51:27 2026 by root via crm_resource on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Failed Resource Actions:
+  * oreade_nginx 15s-interval monitor on n2 returned 'not running' (failed) at Tue Dec 15 14:19:30 2026
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled

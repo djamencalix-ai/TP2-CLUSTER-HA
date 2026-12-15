@@ -1,0 +1,2 @@
+Failcounts for resource 'oreade_nginx'
+  n2: 2
