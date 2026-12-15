@@ -1,0 +1,124 @@
+Tue Dec 15 12:11:26 PM CET 2026
+Cluster name: oreade-ha
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-15 12:11:26 +01:00)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Tue Dec 15 12:11:26 2026
+  * Last change:  Tue Dec 15 11:49:57 2026 by root via crm_resource on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n2 ]
+  * OFFLINE: [ n1 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n2
+    * oreade_nginx	(systemd:nginx):	 Started n2
+
+Daemon Status:
+  corosync: active/enabled
+  pacemaker: active/enabled
+  pcsd: active/enabled
+Dec 15 11:12:44 n2 corosync[4001]:   [QUORUM] Members[2]: 1 2
+Dec 15 11:12:44 n2 corosync[4001]:   [MAIN  ] Completed service synchronization, ready to provide service.
+Dec 15 11:12:44 n2 pacemaker-attrd[4015]:  notice: Detected another attribute writer (n1), starting new election
+Dec 15 11:12:44 n2 pacemaker-attrd[4015]:  notice: Setting #attrd-protocol[n1]: (unset) -> 4
+Dec 15 11:12:45 n2 pacemaker-controld[4017]:  notice: Quorum acquired
+Dec 15 11:12:45 n2 pacemaker-controld[4017]:  notice: Node n1 state is now member
+Dec 15 11:12:45 n2 pacemaker-controld[4017]:  notice: Fencer successfully connected
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  warning: Input I_DC_TIMEOUT received in state S_PENDING from crm_timer_popped
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  notice: State transition S_ELECTION -> S_PENDING
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 11:13:05 n2 pacemaker-attrd[4015]:  notice: Setting #feature-set[n1]: (unset) -> 3.16.1
+Dec 15 11:13:05 n2 pacemaker-controld[4017]:  notice: State transition S_PENDING -> S_NOT_DC
+Dec 15 11:13:05 n2 pacemaker-attrd[4015]:  notice: Setting #feature-set[n2]: (unset) -> 3.16.1
+Dec 15 11:17:23 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 11:17:24 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 11:33:38 n2 pacemaker-fenced[4013]:  notice: On loss of quorum: Ignore
+Dec 15 11:33:38 n2 pacemaker-fenced[4013]:  warning: Blind faith: not fencing unseen nodes
+Dec 15 11:33:38 n2 pacemaker-controld[4017]:  notice: Requesting local execution of probe operation for oreade_vip on n2
+Dec 15 11:33:38 n2 pacemaker-controld[4017]:  notice: Result of probe operation for oreade_vip on n2: not running
+Dec 15 11:33:52 n2 pacemaker-fenced[4013]:  notice: On loss of quorum: Ignore
+Dec 15 11:33:52 n2 pacemaker-controld[4017]:  notice: Requesting local execution of probe operation for oreade_nginx on n2
+Dec 15 11:33:52 n2 pacemaker-controld[4017]:  notice: Result of probe operation for oreade_nginx on n2: not running (inactive)
+Dec 15 11:34:16 n2 pacemaker-fenced[4013]:  notice: On loss of quorum: Ignore
+Dec 15 11:38:19 n2 pacemaker-controld[4017]:  notice: Requesting local execution of start operation for oreade_vip on n2
+Dec 15 11:38:19 n2 IPaddr2(oreade_vip)[4387]: INFO: Adding inet address 192.168.56.200/24 with broadcast address 192.168.56.255 to device enp0s8
+Dec 15 11:38:19 n2 IPaddr2(oreade_vip)[4394]: INFO: Bringing device enp0s8 up
+Dec 15 11:38:19 n2 IPaddr2(oreade_vip)[4401]: INFO: /usr/libexec/heartbeat/send_arp  -i 200 -r 5 -p /run/resource-agents/send_arp-192.168.56.200 enp0s8 192.168.56.200 auto not_used not_used
+Dec 15 11:38:19 n2 pacemaker-controld[4017]:  notice: Result of start operation for oreade_vip on n2: ok
+Dec 15 11:38:19 n2 pacemaker-controld[4017]:  notice: Requesting local execution of monitor operation for oreade_vip on n2
+Dec 15 11:38:19 n2 pacemaker-controld[4017]:  notice: Requesting local execution of start operation for oreade_nginx on n2
+Dec 15 11:38:19 n2 pacemaker-controld[4017]:  notice: Result of monitor operation for oreade_vip on n2: ok
+Dec 15 11:38:20 n2 IPaddr2(oreade_vip)[4469]: INFO:
+Dec 15 11:38:22 n2 pacemaker-controld[4017]:  notice: Result of start operation for oreade_nginx on n2: ok
+Dec 15 11:38:22 n2 pacemaker-controld[4017]:  notice: Requesting local execution of monitor operation for oreade_nginx on n2
+Dec 15 11:38:22 n2 pacemaker-controld[4017]:  notice: Result of monitor operation for oreade_nginx on n2: ok
+Dec 15 11:49:21 n2 pacemaker-fenced[4013]:  notice: On loss of quorum: Ignore
+Dec 15 11:49:21 n2 pacemaker-controld[4017]:  notice: Requesting local execution of stop operation for oreade_nginx on n2
+Dec 15 11:49:24 n2 pacemaker-controld[4017]:  notice: Result of stop operation for oreade_nginx on n2: ok
+Dec 15 11:49:24 n2 pacemaker-controld[4017]:  notice: Requesting local execution of stop operation for oreade_vip on n2
+Dec 15 11:49:24 n2 IPaddr2(oreade_vip)[7216]: INFO: IP status = ok, IP_CIP=
+Dec 15 11:49:24 n2 pacemaker-controld[4017]:  notice: Result of stop operation for oreade_vip on n2: ok
+Dec 15 11:49:57 n2 pacemaker-fenced[4013]:  notice: On loss of quorum: Ignore
+Dec 15 11:55:57 n2 pacemaker-attrd[4015]:  notice: Setting last-failure-oreade_nginx#monitor_15000[n1]: (unset) -> 1797332157
+Dec 15 11:55:57 n2 pacemaker-attrd[4015]:  notice: Setting fail-count-oreade_nginx#monitor_15000[n1]: (unset) -> 1
+Dec 15 11:57:58 n2 pacemaker-attrd[4015]:  notice: Setting last-failure-oreade_nginx#monitor_15000[n1]: 1797332157 -> (unset)
+Dec 15 11:57:58 n2 pacemaker-attrd[4015]:  notice: Setting fail-count-oreade_nginx#monitor_15000[n1]: 1 -> (unset)
+Dec 15 11:58:02 n2 pacemaker-attrd[4015]:  notice: Setting last-failure-oreade_nginx#monitor_15000[n1]: (unset) -> 1797332282
+Dec 15 11:58:02 n2 pacemaker-attrd[4015]:  notice: Setting fail-count-oreade_nginx#monitor_15000[n1]: (unset) -> 1
+Dec 15 12:00:03 n2 pacemaker-attrd[4015]:  notice: Setting last-failure-oreade_nginx#monitor_15000[n1]: 1797332282 -> (unset)
+Dec 15 12:00:03 n2 pacemaker-attrd[4015]:  notice: Setting fail-count-oreade_nginx#monitor_15000[n1]: 1 -> (unset)
+Dec 15 12:09:13 n2 corosync[4001]:   [KNET  ] link: host: 1 link: 0 is down
+Dec 15 12:09:13 n2 corosync[4001]:   [KNET  ] host: host: 1 (passive) best link: 0 (pri: 1)
+Dec 15 12:09:13 n2 corosync[4001]:   [KNET  ] host: host: 1 has no active links
+Dec 15 12:09:14 n2 corosync[4001]:   [TOTEM ] Token has not been received in 2250 ms
+Dec 15 12:09:14 n2 corosync[4001]:   [TOTEM ] A processor failed, forming new configuration: token timed out (3000ms), waiting 3600ms for consensus.
+Dec 15 12:09:18 n2 corosync[4001]:   [QUORUM] Sync members[1]: 2
+Dec 15 12:09:18 n2 corosync[4001]:   [QUORUM] Sync left[1]: 1
+Dec 15 12:09:18 n2 corosync[4001]:   [TOTEM ] A new membership (2.12) was formed. Members left: 1
+Dec 15 12:09:18 n2 corosync[4001]:   [TOTEM ] Failed to receive the leave message. failed: 1
+Dec 15 12:09:18 n2 corosync[4001]:   [QUORUM] Members[1]: 2
+Dec 15 12:09:18 n2 corosync[4001]:   [MAIN  ] Completed service synchronization, ready to provide service.
+Dec 15 12:09:18 n2 pacemaker-attrd[4015]:  notice: Lost attribute writer n1
+Dec 15 12:09:18 n2 pacemaker-based[4012]:  notice: Node n1 state is now lost
+Dec 15 12:09:18 n2 pacemaker-based[4012]:  notice: Purged 1 peer with id=1 and/or uname=n1 from the membership cache
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Node n1 state is now lost
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  warning: Our DC node (n1) left the cluster
+Dec 15 12:09:18 n2 pacemaker-fenced[4013]:  notice: Node n1 state is now lost
+Dec 15 12:09:18 n2 pacemaker-attrd[4015]:  notice: Node n1 state is now lost
+Dec 15 12:09:18 n2 pacemaker-attrd[4015]:  notice: Removing all n1 attributes for peer loss
+Dec 15 12:09:18 n2 pacemaker-attrd[4015]:  notice: Purged 1 peer with id=1 and/or uname=n1 from the membership cache
+Dec 15 12:09:18 n2 pacemaker-attrd[4015]:  notice: Recorded local node as attribute writer (was unset)
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: State transition S_NOT_DC -> S_ELECTION
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: State transition S_ELECTION -> S_INTEGRATION
+Dec 15 12:09:18 n2 pacemaker-fenced[4013]:  notice: Purged 1 peer with id=1 and/or uname=n1 from the membership cache
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Cluster does not have watchdog fencing device
+Dec 15 12:09:18 n2 pacemaker-schedulerd[4016]:  notice: On loss of quorum: Ignore
+Dec 15 12:09:18 n2 pacemaker-schedulerd[4016]:  warning: Blind faith: not fencing unseen nodes
+Dec 15 12:09:18 n2 pacemaker-schedulerd[4016]:  notice: Actions: Start      oreade_vip     (    n2 )
+Dec 15 12:09:18 n2 pacemaker-schedulerd[4016]:  notice: Actions: Start      oreade_nginx   (    n2 )
+Dec 15 12:09:18 n2 pacemaker-schedulerd[4016]:  notice: Calculated transition 0, saving inputs in /var/lib/pacemaker/pengine/pe-input-2.bz2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Initiating start operation oreade_vip_start_0 locally on n2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Requesting local execution of start operation for oreade_vip on n2
+Dec 15 12:09:18 n2 IPaddr2(oreade_vip)[7297]: INFO: Adding inet address 192.168.56.200/24 with broadcast address 192.168.56.255 to device enp0s8
+Dec 15 12:09:18 n2 IPaddr2(oreade_vip)[7304]: INFO: Bringing device enp0s8 up
+Dec 15 12:09:18 n2 IPaddr2(oreade_vip)[7311]: INFO: /usr/libexec/heartbeat/send_arp  -i 200 -r 5 -p /run/resource-agents/send_arp-192.168.56.200 enp0s8 192.168.56.200 auto not_used not_used
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Result of start operation for oreade_vip on n2: ok
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Initiating monitor operation oreade_vip_monitor_10000 locally on n2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Requesting local execution of monitor operation for oreade_vip on n2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Initiating start operation oreade_nginx_start_0 locally on n2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Requesting local execution of start operation for oreade_nginx on n2
+Dec 15 12:09:18 n2 pacemaker-controld[4017]:  notice: Result of monitor operation for oreade_vip on n2: ok
+Dec 15 12:09:19 n2 IPaddr2(oreade_vip)[7379]: INFO:
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: Result of start operation for oreade_nginx on n2: ok
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: Initiating monitor operation oreade_nginx_monitor_15000 locally on n2
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: Requesting local execution of monitor operation for oreade_nginx on n2
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: Result of monitor operation for oreade_nginx on n2: ok
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: Transition 0 (Complete=6, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-2.bz2): Complete
+Dec 15 12:09:21 n2 pacemaker-controld[4017]:  notice: State transition S_TRANSITION_ENGINE -> S_IDLE

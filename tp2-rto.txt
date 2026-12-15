@@ -1,0 +1,21 @@
+TP2 - Mesures des temps de reprise
+
+Test : tp2-standby.log
+Temps de reprise estime : 3.002 s
+Requetes en echec : 5
+
+Test : tp2-move.log
+Temps de reprise estime : 3.007 s
+Requetes en echec : 5
+
+Test : tp2-kill1.log
+Temps de reprise estime : 10.920 s
+Requetes en echec : 21
+
+Test : tp2-kill2.log
+Temps de reprise estime : 10.948 s
+Requetes en echec : 21
+
+Test : tp2-poweroff.log
+Temps de reprise estime : 6.044 s
+Requetes en echec : 7
